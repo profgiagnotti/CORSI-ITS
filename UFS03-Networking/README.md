@@ -60,6 +60,7 @@ UFS03 - Networking/
 [PKT dedicato alla lezione 4 - IPv6 dual stack](./Lezione4_rete_dual_stack.pkt)<br>
 [PKT dedicato alla lezione 5 - Etherchannel](./Lezione5_etherchannel.pkt)<br>
 [PKT dedicato alla lezione 6 - Spanning Tree Protocol](./Lezione6.pkt)<br>
+[PKT dedicato alla lezione 7 - Routing statico](./Lezione7_1_routing_statico.pkt)<br>
 
 ---
 
