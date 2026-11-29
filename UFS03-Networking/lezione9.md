@@ -381,7 +381,7 @@ username admin privilege 15 secret <PASSWORD_DI_LABORATORIO>
 ## 11.4 Generare le chiavi RSA
 
 ```cisco
-crypto key generate rsa modulus 1024
+crypto key generate rsa general-keys modulus 1024
 ```
 
 Se la versione di Packet Tracer/dispositivo richiede una procedura diversa, seguire il prompt del dispositivo.
