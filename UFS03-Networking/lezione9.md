@@ -366,11 +366,15 @@ hostname SW1
 
 ## 11.2 Configurare dominio
 
+Serve solo per poter generare la chiave. Senza domain-name, Packet Tracer non ti fa creare la chiave RSA
+
 ```cisco
 ip domain-name its-network.local
 ```
 
 ## 11.3 Creare un utente locale
+
+Crea l'utente con cui fai login. Senza questo, login local non sa chi sei 
 
 ```cisco
 username admin privilege 15 secret <PASSWORD_DI_LABORATORIO>
@@ -380,6 +384,8 @@ username admin privilege 15 secret <PASSWORD_DI_LABORATORIO>
 
 ## 11.4 Generare le chiavi RSA
 
+Crea la chiave crittografica che serve a SSH per cifrare la connessione. Senza chiave, SSH non parte.
+
 ```cisco
 crypto key generate rsa general-keys modulus 1024
 ```
@@ -387,6 +393,10 @@ crypto key generate rsa general-keys modulus 1024
 Se la versione di Packet Tracer/dispositivo richiede una procedura diversa, seguire il prompt del dispositivo.
 
 ## 11.5 Abilitare SSH sulle linee VTY
+
+line vty 0 4 = le 5 linee virtuali dove arrivi quando fai SSH
+login local = usa l'utente che hai creato sopra
+transport input ssh = accetta SOLO SSH, blocca Telnet
 
 ```cisco
 line vty 0 4
@@ -396,6 +406,12 @@ exit
 ```
 
 ## 11.6 Impostare SSH version 2
+
+È del 2006, è lo standard attuale
+Separa la connessione in 3 livelli: trasporto, autenticazione, connessione
+Ogni pacchetto ha un controllo di integrità, se qualcuno lo modifica viene scartato
+Supporta algoritmi moderni come AES, non quelli vecchi di v1
+Supporta meglio l'autenticazione con chiave pubblica, non solo password
 
 ```cisco
 ip ssh version 2
